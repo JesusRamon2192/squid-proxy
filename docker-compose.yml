@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  squid:
+    # Official Canonical Ubuntu-based squid image is stable and lightweight
+    image: ubuntu/squid:6.13-25.04_beta
+    container_name: squid-proxy
+    # Host networking bypasses Docker's natting overlay, maximizing throughput over port 3128
+    network_mode: "host"
+    restart: unless-stopped
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+      - squid-cache:/var/spool/squid
+      - squid-logs:/var/log/squid
+    # Ensure system allows the container to handle enough file descriptors for 250+ clients
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+
+volumes:
+  squid-cache:
+  squid-logs:
