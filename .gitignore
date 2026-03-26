@@ -1,0 +1,22 @@
+# Docker
+.dockerignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Cache
+cache/
+.cache/
+
+# Git
+.git/
+
+# Temporary files
+*.swp
+*~
+.tmp/
